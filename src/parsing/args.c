@@ -6,11 +6,11 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 17:27:11 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/10 17:53:07 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/19 23:46:45 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../include/cub3d.h"
+#include "../../includes/cub3d.h"
 
 bool	arg_validation(int argc, char **argv)
 {

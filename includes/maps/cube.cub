@@ -3,8 +3,8 @@ SO ./includes/textures/wallbluearcade.xpm
 WE ./includes/textures/emptywall.xpm
 EA ./includes/textures/emptywall.xpm
 
-F 40, 40, 65
-C 0, 0, 50
+F 40, 40, 1
+C 1, 5, 1
 
 111111111111111111
 100000000000000001

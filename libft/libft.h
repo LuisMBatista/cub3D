@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/12 17:12:50 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/11 16:52:52 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/19 23:21:03 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ int					ft_isalnum(int a);
 int					ft_isalpha(int c);
 int					ft_isascii(int c);
 int					ft_isdigit(int c);
-int				ft_strlen(const char *s);
+size_t				ft_strlen(const char *s);
 int					ft_isprint(int c);
 void				*ft_memmove(void *str1, const void *str2, size_t n);
 void				*ft_memset(void *str, int c, size_t n);
@@ -75,5 +75,6 @@ void				ft_lstclear(t_list **lst, void (*del)(void *));
 size_t				ft_strclen(const char *s, char c);
 char				*ft_strndup(const char *s1, size_t n);
 bool				ft_isdigits(const char *c);
+int					ft_isspace(char c);
 
 #endif

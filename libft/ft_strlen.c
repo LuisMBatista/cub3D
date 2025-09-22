@@ -6,13 +6,13 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/12 17:16:47 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/11 16:49:49 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/19 23:21:11 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_strlen(const char *s)
+size_t	ft_strlen(const char *s)
 {
 	int	i;
 

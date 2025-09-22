@@ -6,11 +6,11 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:59:38 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/08/26 12:32:39 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/19 23:47:04 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../includes/cub3d.h"
 
 int handle_key(int keycode, t_index *index)
 {

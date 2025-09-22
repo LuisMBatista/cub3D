@@ -6,11 +6,11 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 15:19:44 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/08 10:55:11 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/20 18:40:01 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/cub3d.h"
+#include "../includes/cub3d.h"
 
 void	mlx_creation(t_cub3d *cub)
 {

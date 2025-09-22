@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 15:12:04 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/19 16:38:48 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/22 18:02:23 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,17 +39,29 @@ typedef struct s_cub3d
 	void	*mlx_connection;
 }	t_cub3d;
 
+typedef struct s_textures
+{
+	char	*NO;
+	char	*SO;
+	char	*WE;
+	char	*EA;
+	int		*roof;
+	int		*floor;
+}	t_textures;
+
 typedef struct s_map
 {
 	int		map_length;
 	int		map_height;
 	char	**map;
+	bool	invalid;
 }	t_map;
 
 typedef struct s_index
 {
-	t_cub3d *cub3d;
-	t_map	*map;
+	t_cub3d		*cub3d;
+	t_map		*map;
+	t_textures	*textures;
 }	t_index;
 
 
@@ -61,20 +73,32 @@ t_index *init_index(void);
 
 //arguments
 bool	arg_validation(int argc, char **argv);
+t_textures	*texture_init(char *file);
+char		*extract_path(char *line, char *id);
+void		path_setter(t_textures *tex, int fd);
+t_textures	*init_textures(void);
+bool	map_line(char *line);
 
 //cleanup
 void	free_index(t_index *index);
 void 	clean_exit(t_index *index);
 void	free_map(t_map *map);
+void	free_textures(t_textures *tex);
+void	error_file(void);
+bool	tex_check(t_textures *tex);
+bool	map_array_validation(char **array);
 
 //error handling
 void	ft_putstr_fd(char *s, int fd);
 
 //map 
-t_map	*file_validation(char *file);
+t_map	*map_prep(char *file);
 t_map	*map_validation( int fd, t_map *map);
 void	get_size(int fd, char *line, t_map *map);
 t_map	*map_alloc(t_map *map, int fd);
 void	print_map(t_map *map);
+char	*map_setup(int fd, t_map *map, char *line);
+int		*set_floor(char *line, char id);
+bool	check_file(const char *path);
 
 #endif
