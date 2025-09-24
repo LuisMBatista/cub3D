@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 17:27:11 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/19 23:46:45 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/25 00:33:14 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,17 @@ void	ft_putstr_fd(char *s, int fd)
 		write(fd, &s[i], 1);
 		i++;
 	}
+}
+
+bool	check_file(const char *path)
+{
+	int	fd;
+
+	if (access(path, R_OK) == -1)
+		return (true);
+	fd = open(path, O_RDONLY);
+	if (fd == -1)
+		return (true);
+	close(fd);
+	return (false);
 }

@@ -6,28 +6,28 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 15:14:49 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/23 15:52:36 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/25 00:30:36 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/cub3d.h"
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
+	t_index	*index;
+
 	if (!arg_validation(ac, av))
-		return (ft_putstr_fd("invalid arguments\n", 2),1);
-	t_index *index = init_index();
-	if(!(index->textures = texture_init(av[1])))
+		return (ft_putstr_fd("invalid arguments\n", 2), 1);
+	index = init_index();
+	index->textures = texture_init(av[1]);
+	if (index->textures == NULL)
 		clean_exit(index);
-	index->map = map_prep(av[1],index);
-	if(index->map->invalid)
+	index->map = map_prep(av[1], index);
+	if (index->map->invalid)
 		clean_exit(index);
 	mlx_key_hook(index->cub3d->mlx_win, handle_key, index);
-    mlx_hook(index->cub3d->mlx_win, 17, 0, handle_closing, index);
-    mlx_loop(index->cub3d->mlx_connection);
+	mlx_hook(index->cub3d->mlx_win, 17, 0, handle_closing, index);
+	mlx_loop(index->cub3d->mlx_connection);
 	free(index);
-    return(0);
+	return (0);
 }
-
-
-

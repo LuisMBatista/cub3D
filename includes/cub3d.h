@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 15:12:04 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/24 16:39:26 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/24 23:22:48 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,7 @@ bool	tex_check(t_textures *tex);
 bool	map_array_validation(char **array);
 bool	validate_map_fill(t_map *map, t_pos *start);
 void	free_pos(t_pos *pos);
+void 	bool_array_clean(bool **visited, int map_height);
 
 
 //error handling

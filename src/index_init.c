@@ -1,22 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   index.c                                            :+:      :+:    :+:   */
+/*   index_init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 10:37:29 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/23 16:50:57 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/25 00:32:42 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/cub3d.h"
 
-t_index *init_index(void)
+t_index	*init_index(void)
 {
-	t_index *index = malloc(sizeof(t_index));
+	t_index	*index;
+
+	index = malloc(sizeof(t_index));
 	if (!index)
-		return NULL;
+		return (NULL);
 	index->cub3d = NULL;
 	index->textures = NULL;
 	index->map = NULL;
@@ -28,11 +30,11 @@ t_index *init_index(void)
 	if (!index->cub3d)
 	{
 		free(index);
-		return NULL;
+		return (NULL);
 	}
 	index->cub3d->mlx_connection = NULL;
 	index->cub3d->mlx_win = NULL;
 	index->cub3d->img = NULL;
 	mlx_creation(index->cub3d);
-	return index;
+	return (index);
 }
