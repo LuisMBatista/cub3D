@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/19 21:48:08 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/22 13:15:42 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/24 16:38:18 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,14 +23,16 @@ t_textures *texture_init(char *file)
 	if (fd == -1)
 	{
 		printf("Error opening file\n");
+		close(fd);
 		exit (1);
 	}
 	path_setter(tex, fd);
 	if (tex_check(tex))
 	{
-		printf("File bad format\n");
+		printf("Path Error\n");
 		return(free_textures(tex),close(fd),NULL);
 	}
+	close(fd);
 	return(tex);
 }
 
@@ -38,16 +40,16 @@ void path_setter(t_textures *tex, int fd)
 {
 	char *line;
 
-	while ((line = get_next_line(fd)))
+	while ((line = get_next_line(fd,0)))
 	{
 		if (line[0] == 'N' && line[1] == 'O')
-			tex->NO = extract_path(line, "NO");
+			tex->NO = extract_path(line, "NO", tex);
 		else if (line[0] == 'S' && line[1] == 'O')
-			tex->SO = extract_path(line, "SO");
+			tex->SO = extract_path(line, "SO", tex);
 		else if (line[0] == 'W' && line[1] == 'E')
-			tex->WE = extract_path(line, "WE");
+			tex->WE = extract_path(line, "WE", tex);
 		else if (line[0] == 'E' && line[1] == 'A')
-			tex->EA = extract_path(line, "EA");
+			tex->EA = extract_path(line, "EA", tex);
 		else if (line[0] == 'F')
 			tex->floor = set_floor(line, 'F');
 		else if (line[0] == 'C')
@@ -56,20 +58,21 @@ void path_setter(t_textures *tex, int fd)
 			free(line);
 			break; // stop parsing after ceiling
 		}
-		
 		free(line);
 	}
 }
 
-char *extract_path(char *line, char *id)
+char *extract_path(char *line, char *id, t_textures *tex)
 {
-	size_t id_len = ft_strlen(id);
+	size_t id_len;
 	char *path;
 	size_t len;
+	const char *p;
 	
+	id_len= ft_strlen(id);
 	if (ft_strncmp(line, id, id_len) != 0 || !ft_isspace(line[id_len]))
 		return NULL;
-	const char *p = line + id_len;
+	p = line + id_len;
 	
 	while (*p && ft_isspace(*p))
 		p++;
@@ -81,8 +84,8 @@ char *extract_path(char *line, char *id)
 	len = ft_strlen(path);
 	while (len > 0 && ft_isspace(path[len - 1]))
 		path[--len] = '\0';
-	if (!check_file(path))
-		return(printf("Invalid Path"),NULL);
+	if (check_file(path))
+		tex->invalid = true;
 	return path;
 }
 
@@ -91,18 +94,12 @@ bool check_file(const char *path)
 	int fd;
 
 	if (access(path, R_OK) == -1)
-	{
-		perror("File access error");
-		return 0;
-	}
+		return true;
 	fd = open(path, O_RDONLY);
 	if (fd == -1)
-	{
-		perror("File open error");
-		return 0;
-	}
+		return true;
 	close(fd);
-	return 1;
+	return false;
 }
 
 int *set_floor(char *line, char id)
@@ -140,6 +137,8 @@ int *set_floor(char *line, char id)
 
 bool tex_check(t_textures *tex)
 {
+		if (tex->invalid)
+			return (true);
 		if (tex->NO == NULL)
 			return true;
 		if (tex->roof == NULL)
@@ -172,6 +171,7 @@ t_textures *init_textures(void)
 	tex->EA = NULL;
 	tex->roof = NULL;
 	tex->floor = NULL;
+	tex->invalid = false;
 
 	return tex;
 }

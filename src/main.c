@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 15:14:49 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/22 18:03:29 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/23 15:52:36 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int main(int ac, char **av)
 	t_index *index = init_index();
 	if(!(index->textures = texture_init(av[1])))
 		clean_exit(index);
-	index->map = map_prep(av[1]);
+	index->map = map_prep(av[1],index);
 	if(index->map->invalid)
 		clean_exit(index);
 	mlx_key_hook(index->cub3d->mlx_win, handle_key, index);

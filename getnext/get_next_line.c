@@ -6,18 +6,22 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/27 15:42:18 by lumiguel          #+#    #+#             */
-/*   Updated: 2024/10/25 08:23:59 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/24 16:37:13 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*get_next_line(int fd)
+char	*get_next_line(int fd, int reset_flag)
 {
 	static char	buffer[(long)BUFFER_SIZE + 1];
 	char		*line;
 	long		quack;
 
+	if (reset_flag) {
+    for (int i = 0; i < BUFFER_SIZE; i++)
+        buffer[i] = 0;
+	}
 	line = NULL;
 	quack = 0;
 	if (fd < 0 || BUFFER_SIZE <= 0)

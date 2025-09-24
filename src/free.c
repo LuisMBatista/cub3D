@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 11:06:38 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/22 18:03:49 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/24 16:39:20 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,10 @@ void clean_exit(t_index *index)
 	
 	if(index->textures)
 		free_textures(index->textures);
-	free_map(index->map);
+	if(index->pos)
+		free_pos(index->pos);
+	if(index->map)
+		free_map(index->map);
 	free(index->cub3d);
 	index->cub3d = NULL;
 
@@ -82,3 +85,14 @@ void free_textures(t_textures *tex)
 		free(tex->roof);
 	free(tex);
 }
+
+void free_pos(t_pos *pos)
+{
+	if (!pos)
+		return;
+	if(pos->dir)
+		free(pos->dir);
+	free(pos);
+}
+
+

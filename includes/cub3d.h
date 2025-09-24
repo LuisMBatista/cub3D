@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 15:12:04 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/22 18:02:23 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/24 16:39:26 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@ typedef struct s_textures
 	char	*EA;
 	int		*roof;
 	int		*floor;
+	bool	invalid;
 }	t_textures;
 
 typedef struct s_map
@@ -57,11 +58,18 @@ typedef struct s_map
 	bool	invalid;
 }	t_map;
 
+typedef struct s_pos {
+    int x;
+    int y;
+    char *dir;
+} t_pos;
+
 typedef struct s_index
 {
 	t_cub3d		*cub3d;
 	t_map		*map;
 	t_textures	*textures;
+	t_pos		*pos;
 }	t_index;
 
 
@@ -74,10 +82,12 @@ t_index *init_index(void);
 //arguments
 bool	arg_validation(int argc, char **argv);
 t_textures	*texture_init(char *file);
-char		*extract_path(char *line, char *id);
+char		*extract_path(char *line, char *id, t_textures *tex);
 void		path_setter(t_textures *tex, int fd);
 t_textures	*init_textures(void);
 bool	map_line(char *line);
+bool	validate_map_fill(t_map *mapa, t_pos *player);
+bool	find_player_start(t_map *map, t_pos *start);
 
 //cleanup
 void	free_index(t_index *index);
@@ -87,12 +97,15 @@ void	free_textures(t_textures *tex);
 void	error_file(void);
 bool	tex_check(t_textures *tex);
 bool	map_array_validation(char **array);
+bool	validate_map_fill(t_map *map, t_pos *start);
+void	free_pos(t_pos *pos);
+
 
 //error handling
 void	ft_putstr_fd(char *s, int fd);
 
 //map 
-t_map	*map_prep(char *file);
+t_map	*map_prep(char *file, t_index *index);
 t_map	*map_validation( int fd, t_map *map);
 void	get_size(int fd, char *line, t_map *map);
 t_map	*map_alloc(t_map *map, int fd);
@@ -100,5 +113,6 @@ void	print_map(t_map *map);
 char	*map_setup(int fd, t_map *map, char *line);
 int		*set_floor(char *line, char id);
 bool	check_file(const char *path);
+t_map	*m_struct_alloc(void);
 
 #endif

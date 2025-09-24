@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/28 14:28:33 by lumiguel          #+#    #+#             */
-/*   Updated: 2024/10/25 08:23:45 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/24 16:37:40 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 #  define BUFFER_SIZE 5
 # endif
 
-char	*get_next_line(int fd);
+char	*get_next_line(int fd, int reset_flag);
 char	*ft_strjoin2(char *s1, char *s2);
 long	ft_strlen2(char *s);
 void	unbuff(char *buff);

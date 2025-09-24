@@ -6,7 +6,7 @@
 /*   By: lumiguel <lumiguel@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/08 10:37:29 by lumiguel          #+#    #+#             */
-/*   Updated: 2025/09/20 18:40:31 by lumiguel         ###   ########.fr       */
+/*   Updated: 2025/09/23 16:50:57 by lumiguel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,10 @@ t_index *init_index(void)
 	index->cub3d = NULL;
 	index->textures = NULL;
 	index->map = NULL;
-
+	index->pos = malloc(sizeof(t_pos));
+	index->pos->dir = NULL;
+	index->pos->x = 5;
+	index->pos->y = 5;
 	index->cub3d = malloc(sizeof(t_cub3d));
 	if (!index->cub3d)
 	{
@@ -31,7 +34,5 @@ t_index *init_index(void)
 	index->cub3d->mlx_win = NULL;
 	index->cub3d->img = NULL;
 	mlx_creation(index->cub3d);
-	index->textures = NULL;
-	index->map = NULL;
 	return index;
 }
